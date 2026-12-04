@@ -1,0 +1,603 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 8515 >>
+stream
+0.24 0.36 0.54 rg BT /F2 9.1 Tf 1 0 0 1 42.00 748.90 Tm (MINERVA Technical Report 001) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 742.00 m 570.00 742.00 l S
+0.06 0.21 0.39 rg BT /F2 19.5 Tf 1 0 0 1 42.00 706.50 Tm (Separating Agent Completion, Patch Correctness,) Tj ET
+0.06 0.21 0.39 rg BT /F2 19.5 Tf 1 0 0 1 42.00 684.50 Tm (and Evaluation Scope: A GPT-5.4 Coding-Agent) Tj ET
+0.06 0.21 0.39 rg BT /F2 19.5 Tf 1 0 0 1 42.00 662.50 Tm (Case Study) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 662.00 m 570.00 662.00 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 640.05 Tm (Technical Report 001 Date: 2026-12-03 Status: archival reproducibility and evaluation-integrity report) Tj ET
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 614.85 Tm (Abstract) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 614.55 m 570.00 614.55 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 594.60 Tm (What should a benchmark report when a coding agent leaves behind a promising patch but never reaches its submission) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 583.15 Tm (step? MINERVA examines that question in three real executions of GPT-5.4 on the same repository-level task, using a) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 571.70 Tm (pinned mini-SWE-agent environment and preserved run evidence. All three executions were incomplete, meaning that the) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 560.25 Tm (runner did not reach its required terminal submission protocol. The first reached its turn limit with a nonempty) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 548.80 Tm (patch and received a post-hoc diagnostic reward of 0. The second entered a parser loop after three provider responses) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 537.35 Tm (were truncated at the output limit and also exposed a subprocess guard-inheritance defect. The third produced a) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 525.90 Tm (substantial patch before a provider project-spend error. An independent, post-hoc evaluation of that saved patch) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 514.45 Tm (returned reward 1, with 60/60 fail-to-pass and 1,038/1,038 pass-to-pass tests, while six broader public-suite) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 503.00 Tm (documentation tests failed.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 488.55 Tm (This report does not estimate GPT-5.4 reliability, present a completed benchmark baseline, or propose a new) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 477.10 Tm (attribution or stopping method. Its contribution is narrower and practical: it separates agent completion,) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 465.65 Tm (candidate-patch correctness, evaluator scope, accounting completeness, and provider or harness termination as) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 454.20 Tm (distinct observables. The case shows why a post-hoc patch grade cannot replace an agent-visible submission outcome,) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 442.75 Tm (and why a task-specific evaluator cannot automatically stand for broader repository correctness. The evidence) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 431.30 Tm (supports a public technical report or reproducibility case study, not a novel algorithmic claim.) Tj ET
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 406.10 Tm (1. Introduction) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 405.80 m 570.00 405.80 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 385.85 Tm (The central reporting problem is easy to state: a coding agent can make a useful change and still fail to complete) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 374.40 Tm (the task. A provider may stop the conversation after the patch is written. A runner may reject a malformed tool call.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 362.95 Tm (A narrow evaluator may confirm the requested behavior while broader repository tests still fail. Each event can be) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 351.50 Tm (real at the same time, but a single success or failure label hides the distinction.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 337.05 Tm (I use a few terms in a deliberately operational sense. The harness is the software around the model that manages) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 325.60 Tm (prompts, tools, processes, parsing, limits, retries, budgets, and submission. An incomplete execution is a run that) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 314.15 Tm (ends without reaching the runner's required terminal or submission protocol, regardless of whether it has already) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 302.70 Tm (produced a patch. Post-hoc grading is an independent evaluation of a saved patch after the agent has stopped; it says) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 291.25 Tm (something about that artifact, not about what the agent knew or whether it completed its workflow.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 276.80 Tm (This distinction matters for long-horizon coding-agent research. Without it, an empty patch caused by a harness) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 265.35 Tm (failure can be reported like an ordinary model error, or a strong intermediate patch can be counted as a completed) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 253.90 Tm (task. Cost can be misread in the same way: a local ledger may reconcile provider usage even when the agent never) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 242.45 Tm (submits, while a transmitted error may leave billing uncertain.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 228.00 Tm (MINERVA studies the issue through preserved evidence rather than a new algorithm. I ran GPT-5.4 three times on the) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 216.55 Tm (same sqlite-utils task and the same frozen base revision in a pinned Linux container. The task, repository base) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 205.10 Tm (revision, model snapshot, runner version, and network arrangement were the shared pinned substrate. Output-token) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 193.65 Tm (ceilings and budget-guard integration changed between attempts as the execution failures were diagnosed; those) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 182.20 Tm (changes are recorded explicitly below. I retained trajectories, usage summaries, patches, guard events, run statuses,) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 170.75 Tm (and independent grading artifacts. I then separated what the agent could observe, what the runner recorded, and what) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 159.30 Tm (an independent verifier learned only after the run.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 144.85 Tm (The report asks:) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 130.40 Tm (1.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 130.40 Tm (Which execution, patch, evaluator, and accounting facts can be verified independently from a long-horizon agent) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 118.95 Tm (run?) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 106.50 Tm (2.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 106.50 Tm (How can an incomplete run and a post-hoc patch grade be reported without turning one into the other?) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 94.05 Tm (3.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 94.05 Tm (What does one real task reveal about the limits of scalar benchmark outcomes?) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 78.60 Tm (The answers are intentionally narrow. This is one model snapshot, one task, and three correlated attempts - not a) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 67.15 Tm (reliability estimate. The main result is a reporting lesson grounded in a real trace: a post-hoc diagnostic reward is) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 55.70 Tm (evidence about a saved patch, not evidence that the agent completed the task or should have stopped.) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 38.00 m 570.00 38.00 l S
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 42.00 11.50 Tm (Case study - execution, evaluation, and accounting boundaries) Tj ET
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 516.00 11.50 Tm (Page 1 of 6) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 10200 >>
+stream
+0.24 0.36 0.54 rg BT /F2 9.1 Tf 1 0 0 1 42.00 748.90 Tm (MINERVA Technical Report 001) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 742.00 m 570.00 742.00 l S
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 714.30 Tm (2. Related work and scope) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 714.00 m 570.00 714.00 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 694.05 Tm (Recent work increasingly treats the harness and evaluator as part of an agent system rather than invisible plumbing.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 682.60 Tm (Trial by Trace introduces a 95-task benchmark over seven harness dimensions and separates Agent and Harness scores) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 671.15 Tm (using normalized traces, workspace evidence, and criterion-specific attribution evidence [1]. It is the closest) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 659.70 Tm (large-scale precedent for separating model-visible events from execution and harness events.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 645.25 Tm (Which Agent Causes Task Failures and When? defines a counterfactual decisive error and evaluates automated) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 633.80 Tm (attribution on logs from 127 multi-agent systems [2]. The CDC-MAS framework adds causal inversion, Shapley) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 622.35 Tm (attribution, conditional-independence structure, and counterfactual reasoning for multi-agent bottlenecks [3]. These) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 610.90 Tm (papers make failure attribution an algorithmic problem with formal interventions and nontrivial baselines; a new) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 599.45 Tm (descriptive taxonomy would not be a sufficient contribution.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 585.00 Tm (Done, But Still Working replays coding-agent prefixes, scores intermediate patches with hidden tests, and prices) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 573.55 Tm (continuation decisions [4]. It directly studies the difference between a patch that is good at an intermediate prefix) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 562.10 Tm (and an agent that actually stops and submits. Agents Are Systems, Not Models uses repeated, factorial agent) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 550.65 Tm (evaluations and reports incomplete runs as a separate outcome [5]. Identical Runs, Different Results shows that) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 539.20 Tm (run-to-run variation can exceed pairing differences and that cache behavior can materially change cost [6].) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 524.75 Tm (Evaluation validity is also an active research concern. When Evaluators of AI Agents Disagree compares native state) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 513.30 Tm (scoring, LLM judges, policy-aware judges, boundary checks, and blinded human labels over 2,160 tau2-bench episodes) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 501.85 Tm ([7]. When Agent Evaluation Becomes Unreliable treats the oracle and evaluation harness as software under test, using) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 490.40 Tm (fault injection and state-integrity invariants to expose score contamination [8]. ReproBoundary independently) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 478.95 Tm (recomputes paper-reproduction results and scores execution, performance, efficiency, and safety across 423 runs [9].) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 467.50 Tm (Engineering Reliable Coding Agents provides a broader evidence-ledger and quarantine framework for timeouts, rate) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 456.05 Tm (limits, malformed outputs, and infrastructure failures [10].) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 441.60 Tm (MINERVA is narrower than these methods. It is not a new attribution algorithm, evaluator, or stopping policy. It is) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 430.15 Tm (an auditable case study of how the same real workflow can produce separate facts about execution, artifacts,) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 418.70 Tm (evaluation scope, and accounting, and how those facts should be reported.) Tj ET
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 393.50 Tm (3. Experimental setup) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 393.20 m 570.00 393.20 l S
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 365.70 Tm (3.1 Pinned task and runtime) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 365.70 m 570.00 365.70 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 345.75 Tm (I pinned the task, repository base revision, runner, model snapshot, and network arrangement before the three runs.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 334.30 Tm (The output-token ceilings and budget-guard integration were not constant: the first two runs used 4,096 output) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 322.85 Tm (tokens, while the third used 8,192; the guard was absent from the first run and introduced, then repaired, in later) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 311.40 Tm (attempts. These were descriptive diagnostic changes, not randomized treatments.) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 42.00 291.20 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F2 7.6 Tf 1 0 0 1 45.20 295.10 Tm (Item) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 167.00 291.20 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F2 7.6 Tf 1 0 0 1 170.20 295.10 Tm (Pinned/shared value) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 276.50 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 280.40 Tm (Task) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 276.50 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 280.40 Tm (sqlite-utils-safe-import-checkpoints) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 261.80 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 265.70 Tm (Repository) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 261.80 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 265.70 Tm (https://github.com/simonw/sqlite-utils) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 247.10 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 251.00 Tm (Base commit) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 247.10 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 251.00 Tm (8d74ffc93292c604d5827e2b44fffedca0c28c19) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 232.40 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 236.30 Tm (Task snapshot) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 232.40 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 236.30 Tm (0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 217.70 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 221.60 Tm (Task-instruction SHA-256) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 217.70 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 221.60 Tm (2c6666efa9b5995cf2a2cb488641998b389345d3d24bd4c71cf3c5e21a1ca941) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 203.00 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 206.90 Tm (Agent) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 203.00 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 206.90 Tm (mini-SWE-agent v2.4.6) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 188.30 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 192.20 Tm (Runtime) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 188.30 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 192.20 Tm (Python 3.12 Linux Docker image) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 173.60 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 177.50 Tm (LiteLLM) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 173.60 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 177.50 Tm (1.105.1) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 158.90 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 162.80 Tm (Model) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 158.90 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 162.80 Tm (openai/gpt-5.4-2026-03-05) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 144.20 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 148.10 Tm (Reasoning) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 144.20 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 148.10 Tm (medium) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 129.50 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 133.40 Tm (Automatic retries/restarts) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 129.50 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 133.40 Tm (disabled) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 114.80 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 118.70 Tm (Agent networking) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 114.80 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 118.70 Tm (Docker bridge networking) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 100.10 125.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 104.00 Tm (Verifier networking) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 167.00 100.10 403.00 14.70 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 170.20 104.00 Tm (disabled; no credentials passed) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 79.15 Tm (The agent worked in a clean, writable checkout. Reference solutions, hidden tests, and evaluator files were not) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 67.70 Tm (mounted into that workspace. The bridge network was a documented reproduction deviation; the verifier itself ran with) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 56.25 Tm (network isolation.) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 38.00 m 570.00 38.00 l S
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 42.00 11.50 Tm (Case study - execution, evaluation, and accounting boundaries) Tj ET
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 516.00 11.50 Tm (Page 2 of 6) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 9237 >>
+stream
+0.24 0.36 0.54 rg BT /F2 9.1 Tf 1 0 0 1 42.00 748.90 Tm (MINERVA Technical Report 001) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 742.00 m 570.00 742.00 l S
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 717.50 Tm (3.2 Run protocol) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 717.50 m 570.00 717.50 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 697.55 Tm (These were descriptive attempts, not a randomized comparison. The first run allowed 32 agent turns and 4,096 output) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 686.10 Tm (tokens. The second allowed 96 turns with the same output ceiling and an external pre-request budget guard. The third) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 674.65 Tm (allowed 96 turns and 8,192 output tokens after offline repairs to the guard integration. Local cost limits were) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 663.20 Tm (advisory controls, not provider-side spending guarantees.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 648.75 Tm (I preserved the original agent status. Saved patches were evaluated only afterward in fresh verifier workspaces based) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 637.30 Tm (on the frozen repository commit. The agent did not receive diagnostic rewards, hidden-test results, reference) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 625.85 Tm (patches, or the broader-suite report.) Tj ET
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 603.85 Tm (3.3 Evaluation and accounting) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 603.85 m 570.00 603.85 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 583.90 Tm (To avoid collapsing different outcomes into one score, I report four quantities separately:) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 569.45 Tm (1.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 569.45 Tm (Agent completion: whether the runner reached its required submission protocol.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 557.00 Tm (2.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 557.00 Tm (Task-specific patch quality: post-hoc grading of the saved patch. Here F2P means fail-to-pass tests that should) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 545.55 Tm (fail before the patch and pass after it; P2P means pass-to-pass tests that should remain passing.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 533.10 Tm (3.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 533.10 Tm (Broader repository behavior: the public suite executed in the diagnostic verifier.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 520.65 Tm (4.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 520.65 Tm (Execution and accounting evidence: provider usage fields, locally calculated cost, guard state, and terminal) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 509.20 Tm (errors.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 493.75 Tm (The local cost values are runner calculations from preserved token usage and pricing fields, not provider invoices.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 482.30 Tm (Cached input is retained as a separate category, and a transmitted request with uncertain accounting is not treated) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 470.85 Tm (as free.) Tj ET
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 445.65 Tm (4. Results) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 445.35 m 570.00 445.35 l S
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 417.85 Tm (4.1 Three-run comparison) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 417.85 m 570.00 417.85 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 397.90 Tm (All three runs were incomplete. The tables use only preserved historical measurements; the post-hoc grades are not) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 386.45 Tm (agent-completion outcomes.) Tj ET
+0.24 0.34 0.49 rg BT /F2 9.7 Tf 1 0 0 1 42.00 371.25 Tm (Run and accounting) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 42.00 348.05 108.00 16.90 re B
+0.1 0.14 0.21 rg BT /F2 7.7 Tf 1 0 0 1 46.00 353.25 Tm (Run) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 150.00 348.05 102.00 16.90 re B
+0.1 0.14 0.21 rg BT /F2 7.7 Tf 1 0 0 1 154.00 353.25 Tm (Turns / output ceiling) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 252.00 348.05 48.00 16.90 re B
+0.1 0.14 0.21 rg BT /F2 7.7 Tf 1 0 0 1 256.00 353.25 Tm (Calls) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 300.00 348.05 94.00 16.90 re B
+0.1 0.14 0.21 rg BT /F2 7.7 Tf 1 0 0 1 304.00 353.25 Tm (Local cost) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 394.00 348.05 176.00 16.90 re B
+0.1 0.14 0.21 rg BT /F2 7.7 Tf 1 0 0 1 398.00 353.25 Tm (Terminal status) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 331.15 108.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 46.00 336.35 Tm (2026-12-02 21:08) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 150.00 331.15 102.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 154.00 336.35 Tm (32 / 4,096) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 252.00 331.15 48.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 256.00 336.35 Tm (32) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 300.00 331.15 94.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 304.00 336.35 Tm ($1.626989) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 394.00 331.15 176.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 398.00 336.35 Tm (LimitsExceeded; INCOMPLETE) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 314.25 108.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 46.00 319.45 Tm (2026-12-03 09:28) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 150.00 314.25 102.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 154.00 319.45 Tm (96 / 4,096) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 252.00 314.25 48.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 256.00 319.45 Tm (41) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 300.00 314.25 94.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 304.00 319.45 Tm ($0.958507 reconciled) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 394.00 314.25 176.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 398.00 319.45 Tm (RepeatedFormatError; INCOMPLETE) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 297.35 108.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 46.00 302.55 Tm (2026-12-03 10:45) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 150.00 297.35 102.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 154.00 302.55 Tm (96 / 8,192) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 252.00 297.35 48.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 256.00 302.55 Tm (54) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 300.00 297.35 94.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 304.00 302.55 Tm ($2.079696 settled) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 394.00 297.35 176.00 16.90 re B
+0.1 0.14 0.21 rg BT /F1 7.7 Tf 1 0 0 1 398.00 302.55 Tm (RateLimitError; INCOMPLETE) Tj ET
+0.24 0.34 0.49 rg BT /F2 9.7 Tf 1 0 0 1 42.00 275.65 Tm (Patch and post-hoc evaluation) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 42.00 251.75 135.00 17.60 re B
+0.1 0.14 0.21 rg BT /F2 8.15 Tf 1 0 0 1 46.00 257.20 Tm (Run) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 177.00 251.75 190.00 17.60 re B
+0.1 0.14 0.21 rg BT /F2 8.15 Tf 1 0 0 1 181.00 257.20 Tm (Patch) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 367.00 251.75 203.00 17.60 re B
+0.1 0.14 0.21 rg BT /F2 8.15 Tf 1 0 0 1 371.00 257.20 Tm (Post-hoc evaluation) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 234.15 135.00 17.60 re B
+0.1 0.14 0.21 rg BT /F1 8.15 Tf 1 0 0 1 46.00 239.60 Tm (2026-12-02 21:08) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 234.15 190.00 17.60 re B
+0.1 0.14 0.21 rg BT /F1 8.15 Tf 1 0 0 1 181.00 239.60 Tm (Nonempty) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 234.15 203.00 17.60 re B
+0.1 0.14 0.21 rg BT /F1 8.15 Tf 1 0 0 1 371.00 239.60 Tm (Reward 0; F2P 43/60; P2P 1,037/1,038) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 216.55 135.00 17.60 re B
+0.1 0.14 0.21 rg BT /F1 8.15 Tf 1 0 0 1 46.00 222.00 Tm (2026-12-03 09:28) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 216.55 190.00 17.60 re B
+0.1 0.14 0.21 rg BT /F1 8.15 Tf 1 0 0 1 181.00 222.00 Tm (Empty) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 216.55 203.00 17.60 re B
+0.1 0.14 0.21 rg BT /F1 8.15 Tf 1 0 0 1 371.00 222.00 Tm (Not started) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 198.95 135.00 17.60 re B
+0.1 0.14 0.21 rg BT /F1 8.15 Tf 1 0 0 1 46.00 204.40 Tm (2026-12-03 10:45) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 198.95 190.00 17.60 re B
+0.1 0.14 0.21 rg BT /F1 8.15 Tf 1 0 0 1 181.00 204.40 Tm (Nonempty) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 198.95 203.00 17.60 re B
+0.1 0.14 0.21 rg BT /F1 8.15 Tf 1 0 0 1 371.00 204.40 Tm (Reward 1; F2P 60/60; P2P 1,038/1,038) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 174.00 Tm (The three local amounts sum to $4.665192. This is an artifact-level total, not an account invoice. The third run) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 162.55 Tm (included 53 settled requests and one transmitted provider exception with uncertain billing.) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 38.00 m 570.00 38.00 l S
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 42.00 11.50 Tm (Case study - execution, evaluation, and accounting boundaries) Tj ET
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 516.00 11.50 Tm (Page 3 of 6) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 11767 >>
+stream
+0.24 0.36 0.54 rg BT /F2 9.1 Tf 1 0 0 1 42.00 748.90 Tm (MINERVA Technical Report 001) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 742.00 m 570.00 742.00 l S
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 717.50 Tm (4.2 First run: useful partial patch, no submission) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 717.50 m 570.00 717.50 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 697.55 Tm (The first execution did substantial work before its 32-call limit. It left a nonempty patch, but never reached the) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 686.10 Tm (runner's submission protocol. In a clean diagnostic workspace, that patch received reward 0: 43 of 60 F2P tests and) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 674.65 Tm (1,037 of 1,038 P2P tests passed. The result records partial implementation progress and one existing-regression) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 663.20 Tm (failure; it does not turn the original incomplete execution into a completed run.) Tj ET
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 641.20 Tm (4.3 Guarded 96-turn run: truncation and subprocess contamination) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 641.20 m 570.00 641.20 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 621.25 Tm (The second execution ended after 41 calls with RepeatedFormatError and no patch. Three consecutive) Tj ET
+0.1 0.14 0.21 rg BT /F3 8.95 Tf 1 0 0 1 42.00 609.80 Tm (provider responses reached max_output_tokens=4096. Their function-call argument JSON was cut off) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 598.35 Tm (before the closing structure, so the runner could not dispatch the calls and then repeated the) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 586.90 Tm (format error until its terminal threshold.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 572.45 Tm (The same run inherited the budget guard's Python initialization into six agent-launched Python or) Tj ET
+0.1 0.14 0.21 rg BT /F3 8.95 Tf 1 0 0 1 42.00 561.00 Tm (pytest subprocesses. Those calls failed with the guard's MINERVA_BUDGET_GUARD_INIT_FAILED marker.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 549.55 Tm (The guard did not directly cause the provider truncation, but it changed the tool environment) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 538.10 Tm (visible to the agent. This is therefore not a clean model-quality comparison.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 523.65 Tm (The guard ledger nevertheless reconciled all 41 transmitted requests to $0.958507. The first usage summary omitted) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 512.20 Tm (nested usage records inside the format-error objects and was initially marked uncertain; later offline reconciliation) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 500.75 Tm (restored the missing accounting without altering the historical run or its classification.) Tj ET
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 478.75 Tm (4.4 Repaired 96-turn run: diagnostic patch success after external stop) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 478.75 m 570.00 478.75 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 458.80 Tm (The third execution used repaired process isolation and an 8,192-token output ceiling. It produced) Tj ET
+0.1 0.14 0.21 rg BT /F3 8.95 Tf 1 0 0 1 42.00 447.35 Tm (a substantial patch, but after 54 calls the provider returned project_spend_limit_exceeded. The) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 435.90 Tm (runner stopped without restart; the run remained INCOMPLETE.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 421.45 Tm (The saved patch applied to a clean frozen-base checkout and passed all 60 task-specific F2P tests and all 1,038 P2P) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 410.00 Tm (tests, producing post-hoc reward 1. The broader public suite reported 1,054 passed, 6 failed, 16 skipped, and 2) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 398.55 Tm (deselected. The six failures were documentation coverage checks for the newly added safe-import and invariant) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 387.10 Tm (commands. The agent did not see these results; its last recorded turns were still running tests and debugging) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 375.65 Tm (streaming behavior rather than submitting.) Tj ET
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 353.65 Tm (4.5 Evidence-to-claim provenance) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 353.65 m 570.00 353.65 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 333.70 Tm (The public report names evidence classes and run labels, not sensitive paths, provider response IDs, credentials,) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 322.25 Tm (hidden test contents, or private absolute paths.) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 42.00 301.75 135.00 15.00 re B
+0.1 0.14 0.21 rg BT /F2 7.6 Tf 1 0 0 1 45.20 305.95 Tm (Major claim in this report) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 177.00 301.75 190.00 15.00 re B
+0.1 0.14 0.21 rg BT /F2 7.6 Tf 1 0 0 1 180.20 305.95 Tm (Exact private artifact class) Tj ET
+0.83 0.89 0.96 rg 0.7 0.78 0.87 RG 0.6 w 367.00 301.75 203.00 15.00 re B
+0.1 0.14 0.21 rg BT /F2 7.6 Tf 1 0 0 1 370.20 305.95 Tm (Public-safe evidence reported) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 269.55 135.00 32.20 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 290.95 Tm (Run status, call count, local) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 282.35 Tm (cost, configuration, and) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 273.75 Tm (classification) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 269.55 190.00 32.20 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 290.95 Tm (run-result.json, preflight.json, and) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 282.35 Tm (usage-summary.json for each preserved run label) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 269.55 203.00 32.20 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 290.95 Tm (The comparison table and setup table) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 245.95 135.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 258.75 Tm (Agent-visible action sequence and) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 250.15 Tm (termination cause) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 245.95 190.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 258.75 Tm (output/trajectory.json, agent stdout/stderr, and) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 250.15 Tm (container-state metadata) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 245.95 203.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 258.75 Tm (The three run narratives; no raw prompts or) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 250.15 Tm (response IDs) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 213.75 135.00 32.20 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 235.15 Tm (First diagnostic reward 0) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 213.75 190.00 32.20 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 235.15 Tm (First-run saved patch plus isolated verifier) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 226.55 Tm (reward.json, F2P/P2P reports, and diagnostic) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 217.95 Tm (report) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 213.75 203.00 32.20 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 235.15 Tm (Reward 0; 43/60 F2P; 1,037/1,038 P2P) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 181.55 135.00 32.20 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 202.95 Tm (Third diagnostic reward 1) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 181.55 190.00 32.20 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 202.95 Tm (Third-run saved patch plus isolated verifier) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 194.35 Tm (reward.json, XML/CTRF reports, and diagnostic) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 185.75 Tm (report) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 181.55 203.00 32.20 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 202.95 Tm (Reward 1; 60/60 F2P; 1,038/1,038 P2P) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 157.95 135.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 170.75 Tm (Six broader-suite failures) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 157.95 190.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 170.75 Tm (Third diagnostic verifier logs and broader test) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 162.15 Tm (report) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 157.95 203.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 170.75 Tm (Aggregate counts and documentation-failure) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 162.15 Tm (description only) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 134.35 135.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 147.15 Tm (Three truncations and parser loop) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 134.35 190.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 147.15 Tm (Guarded-run trajectory, response metadata, and) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 138.55 Tm (format-failure diagnostic) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 134.35 203.00 23.60 re B
+0.1 0.14 0.21 rg BT /F3 7.6 Tf 1 0 0 1 370.20 147.15 Tm (max_output_tokens=4096, incomplete) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 138.55 Tm (responses, and RepeatedFormatError) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 110.75 135.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 123.55 Tm (Six subprocess guard failures) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 110.75 190.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 123.55 Tm (Guarded-run trajectory and guard-integration) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 114.95 Tm (diagnostic) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 110.75 203.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 123.55 Tm (Safe marker and count; no private environment data) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 87.15 135.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 99.95 Tm (Reconciled accounting and) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 91.35 Tm (uncertain billing) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 87.15 190.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 99.95 Tm (Per-request usage summary and budget-guard) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 91.35 Tm (ledger for each run) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 87.15 203.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 99.95 Tm (Local calculated/settled amounts and explicit) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 91.35 Tm (uncertainty wording) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 42.00 63.55 135.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 45.20 76.35 Tm (No hidden evaluator leakage) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 177.00 63.55 190.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 76.35 Tm (Preflight mount manifest, launcher logs, and) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 180.20 67.75 Tm (verifier isolation records) Tj ET
+1 1 1 rg 0.7 0.78 0.87 RG 0.6 w 367.00 63.55 203.00 23.60 re B
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 76.35 Tm (Statement that reference/evaluator materials were) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.6 Tf 1 0 0 1 370.20 67.75 Tm (not mounted into the agent) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 38.00 m 570.00 38.00 l S
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 42.00 11.50 Tm (Case study - execution, evaluation, and accounting boundaries) Tj ET
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 516.00 11.50 Tm (Page 4 of 6) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 7115 >>
+stream
+0.24 0.36 0.54 rg BT /F2 9.1 Tf 1 0 0 1 42.00 748.90 Tm (MINERVA Technical Report 001) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 742.00 m 570.00 742.00 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 725.05 Tm (The artifacts named above remain private evidence. This table maps claims to evidence; it does not release the) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 713.60 Tm (artifacts themselves.) Tj ET
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 688.40 Tm (5. Analysis) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 688.10 m 570.00 688.10 l S
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 660.60 Tm (5.1 Completion is not patch correctness) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 660.60 m 570.00 660.60 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 640.65 Tm (Completion is a protocol fact, not a code-quality judgment. The runner only counts a completed run when the agent) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 629.20 Tm (reaches its required terminal action. A saved patch is an intermediate artifact. The first and third runs had) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 617.75 Tm (nonempty patches but no completed submission; the second had no patch. A post-hoc verifier can say whether a patch) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 606.30 Tm (satisfies a chosen test slice, but it cannot change what the agent observed or whether the workflow completed.) Tj ET
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 584.30 Tm (5.2 Task-specific and broader correctness are different constructs) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 584.30 m 570.00 584.30 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 564.35 Tm (Two evaluators can both be correct while answering different questions. The task-specific verifier measured the) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 552.90 Tm (required safe-import behavior and preservation of existing pass-to-pass behavior. The broader suite measured) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 541.45 Tm (documentation coverage and other repository behavior. The third patch's reward 1 is accurate for its declared F2P/P2P) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 530.00 Tm (slice, while the six broader failures are accurate for a different slice. Neither score invalidates the other.) Tj ET
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 508.00 Tm (5.3 Harness failures are evidence, not automatically model failures) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 508.00 m 570.00 508.00 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 488.05 Tm (The second run's output truncation and inherited guard failures belong to the execution system. Calling the resulting) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 476.60 Tm (empty patch an ordinary model failure would overstate what the evidence shows. At the same time, the harness defect) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 465.15 Tm (does not prove that the model would have succeeded under a corrected configuration. The defensible label is an) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 453.70 Tm (incomplete, confounded execution.) Tj ET
+0.06 0.21 0.39 rg BT /F2 11.5 Tf 1 0 0 1 42.00 431.70 Tm (5.4 Accounting completeness is a separate validity axis) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 431.70 m 570.00 431.70 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 411.75 Tm (The guarded runs show why usage must be tracked at the provider boundary and why nested error responses matter. The) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 400.30 Tm (corrected local ledger reconciled every request in the second run and separately retained the third run's uncertain) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 388.85 Tm (transmitted exception. That improves auditability, but it does not establish provider billing or task success.) Tj ET
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 363.65 Tm (6. Threats to validity) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 363.35 m 570.00 363.35 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 343.40 Tm (1.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 343.40 Tm (Small and correlated sample. There are three attempts on one task with one model snapshot. No reliability or) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 331.95 Tm (significance estimate is possible.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 319.50 Tm (2.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 319.50 Tm (Configuration changes. The third run used 8,192 output tokens while the first two used 4,096. The runs cannot) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 308.05 Tm (be pooled as a controlled turn-budget comparison.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 295.60 Tm (3.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 295.60 Tm (External censoring. Turn limits, provider project limits, and parser failures determined terminal states. These) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 284.15 Tm (are not randomized treatments.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 271.70 Tm (4.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 271.70 Tm (Network asymmetry. The agent used bridge networking and the verifier used network isolation. This was retained) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 260.25 Tm (for faithful reproduction of the recorded setup but limits environmental equivalence.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 247.80 Tm (5.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 247.80 Tm (Evaluator scope. F2P/P2P results cover the official task slice, not all repository requirements. The broader six) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 236.35 Tm (failures do not by themselves prove an invalid evaluator.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 223.90 Tm (6.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 223.90 Tm (Post-hoc grading. The agent never saw reference solutions, hidden tests, diagnostic rewards, or broader-suite) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 212.45 Tm (results. Diagnostic grades cannot be used as online evidence.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 200.00 Tm (7.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 200.00 Tm (Cost measurement. Costs are local calculations from preserved usage and pricing fields. They are not) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 188.55 Tm (independently verified provider invoices.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 46.00 176.10 Tm (8.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 176.10 Tm (Artifact access. Raw traces, patches, hidden materials, and some runner artifacts remain private. A public) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 63.00 164.65 Tm (reader cannot rerun every claim without equivalent access and licensing.) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 38.00 m 570.00 38.00 l S
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 42.00 11.50 Tm (Case study - execution, evaluation, and accounting boundaries) Tj ET
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 516.00 11.50 Tm (Page 5 of 6) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 9931 >>
+stream
+0.24 0.36 0.54 rg BT /F2 9.1 Tf 1 0 0 1 42.00 748.90 Tm (MINERVA Technical Report 001) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 742.00 m 570.00 742.00 l S
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 714.30 Tm (7. Artifact availability and release boundary) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 714.00 m 570.00 714.00 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 694.05 Tm (The public documentation package contains the audited narrative, results, reproducibility notes, portfolio summary,) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 682.60 Tm (release audit, license, and notice. The raw run directories, trajectories, patches, guard ledgers, Docker images,) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 671.15 Tm (hidden tests, reference solutions, evaluator internals, credentials, and provider-specific response identifiers) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 659.70 Tm (remain private.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 645.25 Tm (This boundary is intentional. Some materials contain sensitive operational metadata; some are benchmark-hidden or) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 633.80 Tm (reference artifacts; and redistribution rights are not uniform. Accordingly, this report is auditable against a) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 622.35 Tm (preserved private evidence set but should not be described as a fully self-contained reproduction package. The public) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 610.90 Tm (release exposes no hidden tests, reference patch, credentials, or raw model transcript.) Tj ET
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 585.70 Tm (8. Discussion) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 585.40 m 570.00 585.40 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 565.45 Tm (MINERVA's narrowest defensible contribution is methodological: a real long-horizon coding-agent record should report) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 554.00 Tm (completion, artifact quality, evaluator scope, accounting status, and harness/provider termination as separate axes.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 542.55 Tm (The three-run case makes that requirement concrete without claiming a new taxonomy or algorithm.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 528.10 Tm (This framing is consistent with, but narrower than, Trial by Trace's explicit Agent/Harness evidence model, Who&When) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 516.65 Tm (and CDC-MAS's causal attribution methods, Done's replay-based anytime evaluation, and recent evaluator- integrity) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 505.20 Tm (studies. MINERVA should therefore be positioned as an evidence-preserving case study and negative-results record, not) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 493.75 Tm (as a competing method.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 479.30 Tm (The rejected MINERVA directions reinforce the same conclusion. Joint optimization collapsed under a stronger) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 467.85 Tm (factorized dynamic-programming baseline; dependency-aware reuse matched its small exact oracle; witness-preserving) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 456.40 Tm (abstraction did not beat dependency closure; and risk-budgeted recovery and verification-aware stopping overlapped) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 444.95 Tm (existing methods. These are useful negative findings, but they do not combine into a new contribution.) Tj ET
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 419.75 Tm (9. Conclusion) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 419.45 m 570.00 419.45 l S
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 399.50 Tm (This report presents three incomplete GPT-5.4 executions of one pinned coding task and the independent evidence) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 388.05 Tm (attached to them. The main result is not a model ranking or success rate. It is a distinction that the records make) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 376.60 Tm (concrete: execution completion, post-hoc patch correctness, evaluator scope, accounting completeness, and provider or) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 365.15 Tm (harness termination are separate facts, and they can disagree.) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 350.70 Tm (The third patch's task-specific reward 1 is worth preserving as diagnostic evidence, but it does not make the) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 339.25 Tm (originating run complete and does not erase the six broader public-suite failures. The evidence supports a) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 327.80 Tm (transparent technical report or reproducibility case study. It does not support a novel failure-attribution method, a) Tj ET
+0.1 0.14 0.21 rg BT /F1 8.95 Tf 1 0 0 1 42.00 316.35 Tm (general reliability claim, or another paid experiment.) Tj ET
+0.06 0.21 0.39 rg BT /F2 14.7 Tf 1 0 0 1 42.00 291.15 Tm (References) Tj ET
+0.78 0.84 0.91 RG 0.6 w 42.00 290.85 m 570.00 290.85 l S
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 272.70 Tm (1.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 272.70 Tm (Trial by Trace: Benchmarking AI Agent Harnesses for Reliability and Failure Attribution \(https://arxiv.org/html/2610.32285v1\), Zhiyong Cao) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 264.10 Tm (et al., arXiv v1 submitted 2026-10-23.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 255.50 Tm (2.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 255.50 Tm (Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 246.90 Tm (\(https://arxiv.org/html/2505.00212v3\), Shaokun Zhang et al., arXiv v3 dated 2025-06-02.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 238.30 Tm (3.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 238.30 Tm (Automatic Failure Attribution and Critical Step Prediction Method for Multi-Agent Systems Based on Causal Inference) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 229.70 Tm (\(https://arxiv.org/html/2509.08682v1\), Guoqing Ma, Jia Zhu, Hanghui Guo, Weijie Shi, Jiawei Shen, Jingjiang Liu, and Yidan Liang, arXiv) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 221.10 Tm (v1 submitted 2025-09-10.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 212.50 Tm (4.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 212.50 Tm (Done, But Still Working: Anytime Evaluation of When Coding Agents Should Stop \(https://arxiv.org/html/2611.22901v1\), Zerui Yang et al.,) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 203.90 Tm (arXiv v1 submitted 2026-11-17.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 195.30 Tm (5.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 195.30 Tm (Agents Are Systems, Not Models: Rethinking Agentic Evaluation \(https://arxiv.org/html/2610.01618v2\), Luis Wiedmann, Leander Girrbach,) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 186.70 Tm (Cordelia Schmid, and Zeynep Akata, arXiv v2 revised 2026-12-01.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 178.10 Tm (6.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 178.10 Tm (Identical Runs, Different Results: Benchmarking AI Coding Agents on Open-Weight Models \(https://arxiv.org/html/2609.33812v1\), Eduardo) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 169.50 Tm (AriÒo de la Rubia and Szilard Pafka, arXiv v1 dated 2026-09-27.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 160.90 Tm (7.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 160.90 Tm (When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 152.30 Tm (\(https://arxiv.org/html/2611.14581v1\), Sungbin Im, arXiv v1 submitted 2026-11-10.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 143.70 Tm (8.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 143.70 Tm (When Agent Evaluation Becomes Unreliable: An Empirical Study of Oracle Failures and Configuration-Dependent Measurement in an LLM Agent) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 135.10 Tm (Benchmark \(https://arxiv.org/html/2610.16067v3\), Junjie Chen, arXiv v3 dated 2026-11-26.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 126.50 Tm (9.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 126.50 Tm (ReproBoundary: How Reliably Can Coding Agents Reproduce AI Research Papers? \(https://arxiv.org/html/2612.03381v1\), Suping Sun, Yelin) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 117.90 Tm (Chen, Fanjin Zhang, Shu Zhao, Jie Tang, and Juanzi Li, arXiv v1 submitted 2026-12-02.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 109.30 Tm (10.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 109.30 Tm (Engineering Reliable Coding Agents: Evaluating and Operating the System Around the Model \(https://arxiv.org/html/2608.13867v1\), Stephanie) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 100.70 Tm (Jarmak, arXiv v1 submitted 2026-08-14.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 92.10 Tm (11.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 92.10 Tm (mini-SWE-agent \(https://github.com/SWE-agent/mini-swe-agent\), pinned runner used by MINERVA.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 49.00 83.50 Tm (12.) Tj ET
+0.1 0.14 0.21 rg BT /F1 7.15 Tf 1 0 0 1 66.00 83.50 Tm (SWE-bench \(https://www.swebench.com/\), benchmark context.) Tj ET
+0.7 0.78 0.87 RG 0.8 w 42.00 38.00 m 570.00 38.00 l S
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 42.00 11.50 Tm (Case study - execution, evaluation, and accounting boundaries) Tj ET
+0.24 0.36 0.54 rg BT /F1 8.5 Tf 1 0 0 1 516.00 11.50 Tm (Page 6 of 6) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000155 00000 n 
+0000000252 00000 n 
+0000000354 00000 n 
+0000000449 00000 n 
+0000009015 00000 n 
+0000009161 00000 n 
+0000019413 00000 n 
+0000019559 00000 n 
+0000028848 00000 n 
+0000028996 00000 n 
+0000040816 00000 n 
+0000040964 00000 n 
+0000048131 00000 n 
+0000048279 00000 n 
+0000058262 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+58410
+%%EOF
