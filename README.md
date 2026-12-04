@@ -111,3 +111,10 @@ Source code remains private, and raw trajectories, patches, benchmark-derived
 materials, and evaluator assets remain excluded. See
 [RELEASE_AUDIT.md](RELEASE_AUDIT.md).
 
+
+
+## Technical Report 001
+
+[Read the Markdown report](reports/minerva_technical_report_001.md) · [Download the PDF report](reports/minerva_technical_report_001.pdf)
+
+This is an independent technical case study, not a peer-reviewed publication. It separates agent completion, post-hoc patch correctness, broader test-suite scope, and execution-cost accounting in one GPT-5.4 coding-agent task.
